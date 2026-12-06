@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Cookbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;600;700&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2420;--muted:#7a6d63;--paper:#fbf7f1;--card:#fff;--accent:#b5532a;--line:#e6dccf}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;color:var(--ink);background:var(--paper);line-height:1.55}
+header.site{padding:48px 20px 28px;text-align:center;border-bottom:1px solid var(--line)}
+header.site h1{margin:0;font-size:2.4rem;letter-spacing:.5px}
+header.site p{margin:8px 0 0;color:var(--muted);font-style:italic}
+main{max-width:860px;margin:0 auto;padding:24px 20px 80px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.bar input,.bar select,button{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.bar input{flex:1;min-width:180px}
+button{cursor:pointer;background:var(--accent);color:#fff;border-color:var(--accent)}
+button.ghost{background:#fff;color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px;cursor:pointer}
+.card:hover{border-color:var(--accent)}
+.card h2{margin:0 0 4px;font-size:1.3rem}
+.meta{color:var(--muted);font-size:.9rem}
+.tag{display:inline-block;background:#f3e6da;color:var(--accent);border-radius:20px;padding:1px 10px;font-size:.8rem;margin-right:6px}
+.recipe h2{font-size:2rem;margin:.2em 0}
+.recipe h3{margin:1.4em 0 .3em;border-bottom:1px solid var(--line);padding-bottom:4px}
+.recipe .story{font-style:italic;background:#f8efe4;border-left:4px solid var(--accent);padding:10px 14px;border-radius:4px}
+.recipe ul,.recipe ol{padding-left:1.3em}
+.actions{display:flex;gap:10px;margin:14px 0}
+
+/* ==== STYLES (picked from the Style menu) ==== */
+.recipe h2 .ini{font:inherit}
+/* 1. Recipe card: bold italic serif ingredients, justified body, script initial, rule under title */
+body.t-card{--ink:#1b1b1b;--paper:#f4f2ee;--accent:#1b1b1b;--line:#1b1b1b;font-family:"EB Garamond",Palatino,Georgia,serif;font-size:19px}
+body.t-card .recipe h2{font-variant:small-caps;font-weight:700;letter-spacing:1px;border-bottom:2px solid #1b1b1b;padding-bottom:2px;margin-bottom:14px}
+body.t-card .recipe h2 .ini{font-family:"Pinyon Script",cursive;font-variant:normal;font-size:2.4em;line-height:.6;font-weight:400;margin-right:1px}
+body.t-card .recipe h3{border:none;font-size:0;margin:0;padding:0;height:0}
+body.t-card .recipe h3::before{content:"";}
+body.t-card .recipe li{break-inside:avoid}
+body.t-card .recipe ul li{padding-left:1em;text-indent:-1em;margin-bottom:2px}
+body.t-card .recipe ul{list-style:none;padding:0;margin:0 0 12px;columns:2;column-gap:40px;font-style:italic;font-weight:700}
+body.t-card .recipe ol{list-style:none;padding:0;text-align:justify}
+body.t-card .recipe ol li{display:inline}
+body.t-card .recipe ol li::after{content:" "}
+body.t-card .recipe{display:flex;flex-direction:column}
+body.t-card .recipe h2{order:0;padding-top:.5em}
+body.t-card .recipe ul,body.t-card .recipe .secs{order:1}
+body.t-card .recipe ol,body.t-card .recipe .stepsecs{order:2}
+.stepsecs .ssec ol{margin-top:0}
+body.t-card .recipe .stepsecs .ssec{margin-bottom:6px}
+body.t-card .recipe .stepsecs h4{margin-top:.4em}
+body.t-card .recipe .stepsecs ol{margin:2px 0 0}
+body.t-card .recipe .story{order:3}
+body.t-card .recipe .meta{font-style:italic;text-align:right;order:4;margin-top:18px;font-size:1.15em}
+body.t-card .recipe h3{order:1}
+body.t-card .recipe .story{background:none;border:none;border-top:1px solid #1b1b1b;border-radius:0;padding:8px 0 0;text-align:justify}
+body.t-card header.site h1{font-variant:small-caps;letter-spacing:2px}
+body.t-card button{background:#1b1b1b;border-color:#1b1b1b}
+body.t-card button.ghost{background:#fff;color:#1b1b1b}
+body.t-card .tag{background:#e4e1da;color:#1b1b1b}
+/* 2. Clean modern */
+body.t-modern{--ink:#1d2330;--paper:#f6f7f9;--accent:#2563eb;--line:#e1e5ec;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:16px}
+body.t-modern .recipe h2{font-weight:700;letter-spacing:-.5px}
+body.t-modern .card{border-radius:14px;box-shadow:0 1px 3px rgba(20,30,50,.08)}
+body.t-modern .tag{background:#e8efff;color:#2563eb}
+body.t-modern .recipe .story{background:#eef3ff;border-left-color:#2563eb;font-style:normal}
+body.t-modern .recipe h3{text-transform:uppercase;font-size:.8rem;letter-spacing:1.5px;color:#5b6475;border:none}
+/* 3. Rustic handwritten */
+body.t-rustic{--ink:#3b2a1e;--paper:#f3e9d7;--accent:#8a4b25;--line:#d3bf9f;font-family:Lora,Georgia,serif;font-size:17px}
+body.t-rustic header.site h1,body.t-rustic .recipe h2{font-family:Caveat,"Comic Sans MS",cursive;font-weight:700;font-size:2.8rem}
+body.t-rustic .recipe h3{font-family:Caveat,cursive;font-size:1.7rem;border-bottom:2px dashed #c9b087}
+body.t-rustic .card{background:#fffaf0;border:1px dashed #b89c6e;border-radius:6px}
+body.t-rustic .card h2{font-family:Caveat,cursive;font-size:1.9rem}
+body.t-rustic .recipe .story{font-family:Caveat,cursive;font-size:1.35rem;font-style:normal;background:#f7ecd5}
+body.t-rustic .tag{background:#ecd9b6;color:#8a4b25}
+body.t-rustic .recipe li{font-size:1.02rem}
+.empty{color:var(--muted);text-align:center;padding:40px}
+#book{display:none}
+.cover{text-align:center;padding:30vh 0 0;page-break-after:always}
+.cover h1{font-size:3rem;margin:0}
+.toc{page-break-after:always}
+.toc li{margin:4px 0}
+.book-recipe{page-break-before:always}
+/* Ingredient sections */
+.recipe h4{margin:.9em 0 .2em;font-size:1rem}
+.secs.side{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+.secs .sec ul{margin-top:0}
+body.t-card .recipe .secs{margin-bottom:12px}
+body.t-card .recipe h4{font-variant:small-caps;font-style:normal;font-weight:700;letter-spacing:1.5px;font-size:1.05em;margin:.6em 0 .15em;border-bottom:1px solid #1b1b1b;display:inline-block}
+body.t-card .recipe .secs ul{columns:1;margin-bottom:6px}
+body.t-card .recipe .secs.stack{columns:2;column-gap:40px}
+body.t-card .recipe .secs.stack .sec{break-inside:avoid}
+body.t-modern .recipe h4{text-transform:uppercase;font-size:.75rem;letter-spacing:1.5px;color:#5b6475}
+body.t-rustic .recipe h4{font-family:"Caveat",cursive;font-size:1.5rem;font-weight:700;margin:.5em 0 .1em}
+@media (max-width:640px){.secs.side{grid-template-columns:1fr}body.t-card .recipe .secs.stack{columns:1}}
+body.print-card .recipe .secs.side{gap:0 16px}
+body.print-card .recipe .secs.stack{columns:2;column-gap:16px}
+body.print-card .recipe .secs.stack .sec{break-inside:avoid}
+body.print-card .recipe h4{font-size:8.5pt;margin:.3em 0 .1em}
+body.print-card .recipe .secs ul{columns:1!important}
+/* Phone layout */
+@media (max-width:640px){
+  header.site{padding:28px 14px 18px}
+  header.site h1{font-size:1.8rem}
+  main{padding:16px 14px 60px}
+  .bar{flex-direction:column}
+  .bar input,.bar select,.bar button{width:100%;min-width:0;font-size:16px}
+  body.t-card{font-size:17px}
+  body.t-card .recipe ul{columns:1}
+  .recipe h2{font-size:1.6rem}
+  .actions{display:flex;flex-direction:column;gap:8px}
+  .actions button{width:100%;font-size:16px;padding:12px}
+  .card{padding:14px 15px}
+}
+/* Index card print (6in x 4in landscape) */
+body.print-card .recipe{font-size:8.5pt;line-height:1.3}
+body.print-card .recipe h2{font-size:15pt;margin:0 0 4px;padding-top:0}
+body.print-card .recipe ul{columns:2;column-gap:16px;margin-bottom:6px}
+body.print-card .recipe ol{columns:1}
+body.print-card .recipe .story{font-size:8pt;margin-top:6px;padding-top:4px}
+body.print-card .recipe .stepsecs h4{margin:.15em 0 0}
+body.print-card .recipe .stepsecs .ssec{margin-bottom:2px}
+body.print-card .recipe .stepsecs ol{margin:0}
+body.print-card .recipe .secs{margin-bottom:4px}
+body.print-card .recipe .secs h4{margin:.1em 0 0}
+body.print-card .recipe .secs li{line-height:1.2}
+body.print-card .recipe .tag{font-size:7pt}
+body.print-card .recipe .meta{margin-top:6px;font-size:8pt}
+/* Quiet text-style controls (all themes) */
+body .actions button,body .bar #printBook,body .back a{background:none!important;border:none!important;border-bottom:1px solid transparent!important;border-radius:0!important;color:var(--muted)!important;font:inherit;font-style:italic;font-size:.95em;padding:4px 2px;text-decoration:none;cursor:pointer}
+body .actions button:hover,body .bar #printBook:hover,body .back a:hover{color:var(--ink)!important;border-bottom-color:var(--muted)!important}
+body .actions{display:flex;flex-wrap:wrap;gap:4px 22px;margin:2px 0 14px}
+body .back{margin:0 0 6px}
+body .bar #printBook{flex:0 0 auto}
+body.t-modern{--muted:#6b7280}
+body.t-rustic .actions button,body.t-rustic .bar #printBook,body.t-rustic .back a{font-family:"Caveat",cursive;font-style:normal;font-size:1.25em}
+@media (max-width:640px){
+  body .actions button,body .bar #printBook,body .back a{display:inline-flex;align-items:center;min-height:44px;width:auto!important;padding:4px 2px!important;font-size:1em}
+  body .actions{flex-direction:row!important;gap:0 22px}
+  .bar #printBook{align-self:flex-start}
+}
+body .actions{align-items:center;flex-wrap:nowrap;gap:0 6px}
+body .actions .ico{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0!important;border-bottom:none!important}
+body .actions .ico.first{margin-left:auto}
+body .actions .ico svg{display:block}
+body .actions .back{margin:0}
+body .actions .back a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:640px){body .actions{flex-direction:row!important;gap:0 4px}body .actions .ico{width:44px!important}}
+@media print{
+  body{background:#fff}
+  header.site,.bar,.actions,.back,#list,.notice{display:none!important}
+  main{max-width:none;padding:0}
+  .card{border:none}
+  body.print-book #app{display:none}
+  body.print-book #book{display:block}
+}
+</style>
+</head>
+<body>
+<header class="site"><h1 id="siteTitle">Family Cookbook</h1><p>Recipes and stories from our kitchens</p></header>
+<main>
+  <div id="app">
+    <div id="list">
+      <div class="bar">
+        <input id="q" type="search" placeholder="Search recipes, ingredients, people">
+        <select id="cat"><option value="">All categories</option></select>
+        <select id="style" title="Style"><option value="t-card">Style: Recipe card</option><option value="t-modern">Style: Clean modern</option><option value="t-rustic">Style: Rustic handwritten</option></select>
+        <button class="ghost" id="printBook">Print / save whole cookbook</button>
+      </div>
+      <div id="cards"></div>
+    </div>
+    <div id="detail"></div>
+  </div>
+  <div id="book"></div>
+</main>
+<script>
+/* ==== SETTINGS ==== */
+const TITLE = "Family Cookbook";            // change when the title is chosen
+const SHEET_CSV_URL = "";                    // paste the "Publish to web" CSV link of the response sheet here
+/* Column headings must match the form questions (case-insensitive) */
+const COLS = {name:"your name", title:"recipe name", cat:"category", ing:"ingredients", steps:"steps", story:"story", time:"timestamp", hide:"hide"};
+
+const SAMPLE = `Timestamp,Your name,Recipe name,Category,Ingredients,Steps,Story
+12/05/2026 18:00:00,A family member,Sunday Pot Roast,Main dish,"3 lb chuck roast
+1 onion, sliced
+4 carrots
+4 potatoes
+2 cups beef broth","Sear the roast on all sides.
+Place in a slow cooker with the vegetables.
+Add broth and cook on low 8 hours.
+Slice and serve with the juices.","Every Sunday after church the house smelled like this."
+12/06/2026 09:30:00,Another family member,Lemon Bars,Dessert,"1 cup butter
+2 cups flour
+1/2 cup powdered sugar
+4 eggs
+2 cups sugar
+6 tbsp lemon juice","Bake the crust at 350F for 20 minutes.
+Whisk the filling and pour over the warm crust.
+Bake 25 minutes more.
+Cool and dust with powdered sugar.",
+12/07/2026 12:10:00,A family member,Chili,Soup,"2 lb ground beef
+2 cans kidney beans
+1 can diced tomatoes
+2 tbsp chili powder","Brown the beef.
+Add everything else and simmer 1 hour.","Cold-day staple."
+12/08/2026 10:00:00,A family member,Dutch Apple Pie,Dessert,"Crust:
+1 1/2 cups flour
+1/2 teaspoon salt
+1/2 cup shortening
+3 tablespoons cold water
+Filling:
+1 quart peeled, sliced, tart apples
+3/4 cup sugar
+1/2 teaspoon cinnamon
+1/4 teaspoon nutmeg
+Topping:
+3/4 cup flour
+1/2 cup brown sugar
+1/2 cup butter","Make the crust:
+Mix flour and salt, cut in shortening, and sprinkle with water to make a dough.
+Roll out and fit into a 9-inch pie pan.
+Fill and top:
+Mix apples, sugar and spices and pour into the shell.
+Blend topping to coarse crumbs and sprinkle over the apples.
+Bake at 425F for 45 minutes.","A favorite apple pie, passed down."`;
+
+function parseCSV(t){const rows=[];let r=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+ if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+ else if(ch=='"')q=true;else if(ch==','){r.push(c);c=""}
+ else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;r.push(c);c="";rows.push(r);r=[]}
+ else c+=ch}
+ if(c!==""||r.length){r.push(c);rows.push(r)}return rows}
+function toRecipes(csv){const rows=parseCSV(csv).filter(r=>r.some(x=>x.trim()));const head=rows.shift().map(h=>h.trim().toLowerCase());
+ const idx=k=>head.findIndex(h=>h.startsWith(COLS[k]));
+ return rows.map((r,i)=>({id:i,name:(r[idx('name')]||"").trim(),title:(r[idx('title')]||"Untitled").trim(),
+  cat:(r[idx('cat')]||"").trim(),ing:lines(r[idx('ing')]),secs:sections(r[idx('ing')],true),steps:mergeL(lines(r[idx('steps')]),false),ssecs:sections(r[idx('steps')]),story:(r[idx('story')]||"").trim(),
+  time:new Date(r[idx('time')]||0),hide:/^\s*(y|yes|true|x|1|hide)\s*$/i.test(r[idx('hide')]||"")}))
+  .filter(x=>x.title&&!x.hide).sort((a,b)=>b.time-a.time)
+  /* exact repeat = same submitter + same recipe name: keep the newest only */
+  .filter((x,i,a)=>a.findIndex(y=>y.name.toLowerCase()===x.name.toLowerCase()&&y.title.toLowerCase()===x.title.toLowerCase())===i)
+  .map((x,i)=>(x.id=i,x))}
+function sections(s,ing){const out=[];let cur=null;
+ for(const l of mergeL(lines(s),ing)){const m=l.match(/^(.{1,60}?)\s*:\s*$/);
+  if(m){cur={name:m[1],items:[]};out.push(cur)}
+  else{if(!cur){cur={name:"",items:[]};out.push(cur)}cur.items.push(l)}}
+ return out.filter(x=>x.items.length||x.name)}
+const mergeL=(a,ing)=>{const o=[];for(const l of a){const p=o[o.length-1];if(p!==undefined&&!/:$/.test(l)&&/^[a-z(]/.test(l)&&(ing?/[,(]$|\band$|\bor$/.test(p):!/[.!?:;]$/.test(p)))o[o.length-1]=p+' '+l;else o.push(l)}return o};
+const lines=s=>(s||"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let R=[];
+function ingHTML(x){const S=x.secs||[];
+ if(S.length<=1&&!(S[0]&&S[0].name))return `<ul>${(S[0]?S[0].items:[]).map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`;
+ const side=S.length===2&&S.every(z=>z.items.length<=8);
+ return `<div class="secs ${side?'side':'stack'}">${S.map(z=>`<div class="sec">${z.name?`<h4>${esc(z.name)}</h4>`:""}<ul>${z.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>`}
+const olHTML=a=>`<ol>${a.map(i=>`<li>${esc(i.replace(/^(?:step\s*)?\d+\s*[.):]\s+|^(?:step\s*)?\d+[.)]\s*|^[-*\u2022]\s+/i,""))}</li>`).filter(x=>x!=="<li></li>").join("")}</ol>`;
+function stepsHTML(x){const S=x.ssecs||[];
+ if(S.length<=1&&!(S[0]&&S[0].name))return olHTML(x.steps);
+ return `<div class="stepsecs">${S.map(z=>`<div class="ssec">${z.name?`<h4>${esc(z.name)}</h4>`:""}${olHTML(z.items)}</div>`).join("")}</div>`}
+function recipeHTML(x){return `<article class="recipe"><h2><span class="ini">${esc(x.title.charAt(0))}</span>${esc(x.title.slice(1))}</h2>
+ <div class="meta">${x.cat?`<span class="tag">${esc(x.cat)}</span>`:""}Submitted by ${esc(x.name||"someone in the family")}</div>
+ ${x.story?`<p class="story">${esc(x.story)}</p>`:""}
+ <h3>Ingredients</h3>${ingHTML(x)}
+ <h3>Steps</h3>${stepsHTML(x)}</article>`}
+function renderList(){const q=document.getElementById('q').value.toLowerCase(),c=document.getElementById('cat').value;
+ const f=R.filter(x=>(!c||x.cat===c)&&(!q||JSON.stringify(x).toLowerCase().includes(q)));
+ document.getElementById('cards').innerHTML=f.length?f.map(x=>`<div class="card" onclick="location.hash='#r${x.id}'"><h2>${esc(x.title)}</h2>
+ <div class="meta">${x.cat?`<span class="tag">${esc(x.cat)}</span>`:""}by ${esc(x.name)}</div>${x.story?`<p>${esc(x.story.slice(0,140))}${x.story.length>140?"...":""}</p>`:""}</div>`).join(""):'<div class="empty">No recipes yet.</div>'}
+function route(){const m=location.hash.match(/^#r(\d+)$/),L=document.getElementById('list'),D=document.getElementById('detail');
+ document.body.classList.remove('print-book');
+ if(m&&R[m[1]]){L.style.display='none';D.innerHTML=`<div class="actions"><span class="back"><a href="#" onclick="location.hash='';return false">&larr; All recipes</a></span><button class="ico first" onclick="printRecipe(false)" title="Save as PDF (full page)" aria-label="Save as PDF (full page)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M7 4v6h9V4"/><rect x="7" y="14" width="10" height="6"/></svg></button><button class="ico" onclick="printRecipe(true)" title="Save as index card (4x6 in)" aria-label="Save as index card (4x6 in)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 10h18M6 13.5h8M6 16h5" stroke-linecap="round"/></svg></button></div>${recipeHTML(R[m[1]])}`;window.scrollTo(0,0)}
+ else{L.style.display='';D.innerHTML=''}}
+function buildBook(){const by=[...R].sort((a,b)=>a.title.localeCompare(b.title));
+ document.getElementById('book').innerHTML=`<section class="cover"><h1>${esc(TITLE)}</h1><p>Recipes and stories from our kitchens</p></section>
+ <section class="toc"><h2>Contents</h2><ol>${by.map(x=>`<li>${esc(x.title)} <span class="meta">- ${esc(x.name)}</span></li>`).join("")}</ol></section>
+ ${by.map(x=>`<div class="book-recipe">${recipeHTML(x)}</div>`).join("")}`}
+document.getElementById('printBook').onclick=()=>{buildBook();document.body.classList.add('print-book');window.print()};
+window.addEventListener('afterprint',()=>document.body.classList.remove('print-book'));
+function printRecipe(card){let st=document.getElementById('pgsize');if(!st){st=document.createElement('style');st.id='pgsize';document.head.appendChild(st)}
+ st.textContent=card?'@page{size:6in 4in;margin:.25in}':'';document.body.classList.toggle('print-card',!!card);window.print()}
+window.addEventListener('afterprint',()=>{document.body.classList.remove('print-card');const st=document.getElementById('pgsize');if(st)st.textContent=''});
+const styleSel=document.getElementById('style');
+function setStyle(v){document.body.classList.remove('t-card','t-modern','t-rustic');document.body.classList.add(v);styleSel.value=v;try{localStorage.setItem('cookbookStyle',v)}catch(e){}}
+let saved='t-card';try{saved=localStorage.getItem('cookbookStyle')||'t-card'}catch(e){}
+const urlStyle=(location.search.match(/style=(t-\w+)/)||[])[1];
+setStyle(urlStyle||saved);styleSel.onchange=()=>setStyle(styleSel.value);
+document.getElementById('q').oninput=renderList;document.getElementById('cat').onchange=renderList;
+window.addEventListener('hashchange',route);
+(async()=>{document.title=TITLE;document.getElementById('siteTitle').textContent=TITLE;
+ let csv=SAMPLE;
+ if(SHEET_CSV_URL){try{csv=await (await fetch(SHEET_CSV_URL)).text()}catch(e){console.error(e)}}
+ else{const n=document.createElement('p');n.className='notice meta';n.style.textAlign='center';n.textContent='Showing sample recipes. Connect the response sheet in SETTINGS.';document.querySelector('main').prepend(n)}
+ R=toRecipes(csv);
+ const cats=[...new Set(R.map(x=>x.cat).filter(Boolean))].sort();
+ document.getElementById('cat').innerHTML='<option value="">All categories</option>'+cats.map(c=>`<option>${esc(c)}</option>`).join("");
+ renderList();route()})();
+</script>
+</body>
+</html>
