@@ -84,6 +84,9 @@ body.t-rustic .recipe li{font-size:1.02rem}
 .toc{page-break-after:always}
 .toc li{margin:4px 0}
 .book-recipe{page-break-before:always}
+.cat-divider{page-break-before:always;page-break-after:always;break-before:page;break-after:page;display:flex;align-items:center;justify-content:center;height:90vh}
+.cat-divider h2{font-size:3rem;margin:0;text-align:center}
+.toc h3{margin:1em 0 .2em;font-size:1.05rem}
 /* Ingredient sections */
 .recipe h4{margin:.9em 0 .2em;font-size:1rem}
 .secs.side{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
@@ -272,10 +275,10 @@ function route(){const m=location.hash.match(/^#r(\d+)$/),L=document.getElementB
  document.body.classList.remove('print-book');
  if(m&&R[m[1]]){L.style.display='none';D.innerHTML=`<div class="actions"><span class="back"><a href="#" onclick="location.hash='';return false">&larr; All recipes</a></span><button class="ico first" onclick="printRecipe(false)" title="Save as PDF (full page)" aria-label="Save as PDF (full page)"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h13l3 3v13H4z"/><path d="M7 4v6h9V4"/><rect x="7" y="14" width="10" height="6"/></svg></button><button class="ico" onclick="printRecipe(true)" title="Save as index card (4x6 in)" aria-label="Save as index card (4x6 in)"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="1"/><path d="M3 10h18M6 13.5h8M6 16h5" stroke-linecap="round"/></svg></button></div>${recipeHTML(R[m[1]])}`;window.scrollTo(0,0)}
  else{L.style.display='';D.innerHTML=''}}
-function buildBook(){const by=[...R].sort((a,b)=>a.title.localeCompare(b.title));
+function buildBook(){const catOf=x=>x.cat||'Other';const cats=[...new Set(R.map(catOf))].sort((a,b)=>a==='Other'?1:b==='Other'?-1:a.localeCompare(b));const groups=cats.map(c=>({c,items:R.filter(x=>catOf(x)===c).sort((a,b)=>a.title.localeCompare(b.title))}));
  document.getElementById('book').innerHTML=`<section class="cover"><h1>${esc(TITLE)}</h1><p>Recipes and stories from our kitchens</p></section>
- <section class="toc"><h2>Contents</h2><ol>${by.map(x=>`<li>${esc(x.title)} <span class="meta">- ${esc(x.name)}</span></li>`).join("")}</ol></section>
- ${by.map(x=>`<div class="book-recipe">${recipeHTML(x)}</div>`).join("")}`}
+ <section class="toc"><h2>Contents</h2>${groups.map(g=>`<h3>${esc(g.c)}</h3><ol>${g.items.map(x=>`<li>${esc(x.title)} ${`<span class="meta">- ${esc(x.name)}</span>`}</li>`).join("")}</ol>`).join("")}</section>
+ ${groups.map(g=>`<section class="cat-divider"><h2>${esc(g.c)}</h2></section>${g.items.map(x=>`<div class="book-recipe">${recipeHTML(x)}</div>`).join("")}`).join("")}`}
 document.getElementById('printBook').onclick=()=>{buildBook();document.body.classList.add('print-book');window.print()};
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-book'));
 function printRecipe(card){let st=document.getElementById('pgsize');if(!st){st=document.createElement('style');st.id='pgsize';document.head.appendChild(st)}
