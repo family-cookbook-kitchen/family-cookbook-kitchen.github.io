@@ -160,6 +160,11 @@ body.print-card .recipe .story{margin-top:3px;padding-top:2px}
 body.print-card .recipe .meta{margin-top:2px;font-size:7pt}
 body.print-card .recipe .meta .tag{padding:0 6px;font-size:6.5pt}
 @media print{.recipe{break-inside:avoid;page-break-inside:avoid}}
+/* Title initial: keep the whole script capital inside the box (no clipping) */
+body.t-card .recipe h2{line-height:1.2;overflow:visible;padding-top:.7em}
+body.t-card .recipe h2 .ini{display:inline-block;line-height:.9;padding-top:.15em;overflow:visible}
+body.print-card .recipe h2{padding-top:.6em;margin-top:0}
+body.print-card .recipe{padding-top:2px;overflow:visible}
 /* Quiet text-style controls (all themes) */
 body .actions button,body .bar #printBook,body .back a{background:none!important;border:none!important;border-bottom:1px solid transparent!important;border-radius:0!important;color:var(--muted)!important;font:inherit;font-style:italic;font-size:.95em;padding:4px 2px;text-decoration:none;cursor:pointer}
 body .actions button:hover,body .bar #printBook:hover,body .back a:hover{color:var(--ink)!important;border-bottom-color:var(--muted)!important}
