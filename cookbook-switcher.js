@@ -23,6 +23,7 @@
       "#cbMenu a{display:block;padding:8px 10px;border-radius:6px;color:inherit;text-decoration:none;font-size:.95rem}" +
       "#cbMenu a:hover{background:rgba(0,0,0,.06)}" +
       "#cbMenu a[aria-current=page]{font-weight:700;cursor:default}" +
+      "@media(max-width:600px){header.site{padding-top:56px}}" +
       "@media print{#cbSwitch{display:none}}";
     document.head.appendChild(st);
     var wrap = document.createElement("div");
