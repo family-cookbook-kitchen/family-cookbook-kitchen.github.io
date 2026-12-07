@@ -147,6 +147,19 @@ body.t-card .recipe .paras ol.nlist li::after{content:none}
 body.t-card .recipe .stepsecs{order:2}
 body.print-card .recipe .paras p{margin:0 0 .3em;text-indent:1.2em}
 .recipe h4,.recipe .paras strong{font-weight:700}
+/* Index card print: compact so one recipe fits one 6x4 card */
+body.print-card .recipe{line-height:1.22;break-inside:avoid;page-break-inside:avoid}
+body.print-card .recipe h2{font-size:13pt;margin:0 0 2px;border-bottom-width:1px;padding-bottom:1px}
+body.print-card .recipe h2 .ini{font-size:2em}
+body.print-card .recipe ul{margin-bottom:3px}
+body.print-card .recipe .secs{margin-bottom:2px}
+body.print-card .recipe .paras p{margin:0 0 .18em;line-height:1.22}
+body.print-card .recipe .paras li{margin-bottom:.05em}
+body.print-card .recipe .stepsecs .ssec{margin-bottom:0}
+body.print-card .recipe .story{margin-top:3px;padding-top:2px}
+body.print-card .recipe .meta{margin-top:2px;font-size:7pt}
+body.print-card .recipe .meta .tag{padding:0 6px;font-size:6.5pt}
+@media print{.recipe{break-inside:avoid;page-break-inside:avoid}}
 /* Quiet text-style controls (all themes) */
 body .actions button,body .bar #printBook,body .back a{background:none!important;border:none!important;border-bottom:1px solid transparent!important;border-radius:0!important;color:var(--muted)!important;font:inherit;font-style:italic;font-size:.95em;padding:4px 2px;text-decoration:none;cursor:pointer}
 body .actions button:hover,body .bar #printBook:hover,body .back a:hover{color:var(--ink)!important;border-bottom-color:var(--muted)!important}
@@ -307,8 +320,9 @@ function buildBook(){const catOf=x=>x.cat||'Other';const cats=[...new Set(R.map(
 document.getElementById('printBook').onclick=()=>{buildBook();document.body.classList.add('print-book');window.print()};
 window.addEventListener('afterprint',()=>document.body.classList.remove('print-book'));
 function printRecipe(card){let st=document.getElementById('pgsize');if(!st){st=document.createElement('style');st.id='pgsize';document.head.appendChild(st)}
- st.textContent=card?'@page{size:6in 4in;margin:.25in}':'';document.body.classList.toggle('print-card',!!card);window.print()}
-window.addEventListener('afterprint',()=>{document.body.classList.remove('print-card');const st=document.getElementById('pgsize');if(st)st.textContent=''});
+ st.textContent=card?'@page{size:6in 4in;margin:.25in}':'';document.body.classList.toggle('print-card',!!card);if(card)fitCard();window.print()}
+function fitCard(){const r=document.querySelector('.recipe');if(!r)return;r.style.width='5.5in';let fs=8.5;r.style.fontSize=fs+'pt';while(r.scrollHeight>3.5*96-4&&fs>5){fs-=.25;r.style.fontSize=fs+'pt'}}
+window.addEventListener('afterprint',()=>{document.body.classList.remove('print-card');const rr=document.querySelector('.recipe');if(rr){rr.style.width='';rr.style.fontSize=''};const st=document.getElementById('pgsize');if(st)st.textContent=''});
 const styleSel=document.getElementById('style');
 function setStyle(v){document.body.classList.remove('t-card','t-modern','t-rustic');document.body.classList.add(v);styleSel.value=v;try{localStorage.setItem('cookbookStyle',v)}catch(e){}}
 let saved='t-card';try{saved=localStorage.getItem('cookbookStyle')||'t-card'}catch(e){}
