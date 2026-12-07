@@ -10,8 +10,9 @@
 <meta name="theme-color" content="#3f6b4f">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Family Cookbook">
-<title>Family Cookbook</title>
+<meta name="apple-mobile-web-app-title" content="Brooks Family Cookbook">
+<title>Brooks Family Cookbook</title>
+<script src="/cookbook-switcher.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;600;700&family=Caveat:wght@500;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
@@ -203,7 +204,7 @@ body .actions .back a{display:inline-flex;align-items:center;min-height:44px}
 </style>
 </head>
 <body>
-<header class="site"><h1 id="siteTitle">Family Cookbook</h1><p>Recipes and stories from our kitchens</p></header>
+<header class="site"><h1 id="siteTitle">Brooks Family Cookbook</h1><p>Recipes and stories from our kitchens</p></header>
 <main>
   <div id="app">
     <div id="list">
@@ -221,7 +222,7 @@ body .actions .back a{display:inline-flex;align-items:center;min-height:44px}
 </main>
 <script>
 /* ==== SETTINGS ==== */
-const TITLE = "Family Cookbook";            // change when the title is chosen
+const TITLE = "Brooks Family Cookbook";            // change when the title is chosen
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vR1RejqMucPkxGufuAGDU_q72oqVIhr20_DI8wgthbUTKZw5iFhT0IBg1QtHJcoKQpjmE7-uMalkLks/pub?gid=539864497&single=true&output=csv";                    // paste the "Publish to web" CSV link of the response sheet here
 /* Column headings must match the form questions (case-insensitive) */
 const COLS = {name:"your name", title:"recipe name", cat:"category", ing:"ingredients", steps:"steps", story:"story", time:"timestamp", hide:"hide"};
