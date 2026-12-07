@@ -146,6 +146,7 @@ body.t-card .recipe .paras ul.blist li,body.t-card .recipe .paras ol.nlist li{di
 body.t-card .recipe .paras ol.nlist li::after{content:none}
 body.t-card .recipe .stepsecs{order:2}
 body.print-card .recipe .paras p{margin:0 0 .3em;text-indent:1.2em}
+.recipe h4,.recipe .paras strong{font-weight:700}
 /* Quiet text-style controls (all themes) */
 body .actions button,body .bar #printBook,body .back a{background:none!important;border:none!important;border-bottom:1px solid transparent!important;border-radius:0!important;color:var(--muted)!important;font:inherit;font-style:italic;font-size:.95em;padding:4px 2px;text-decoration:none;cursor:pointer}
 body .actions button:hover,body .bar #printBook:hover,body .back a:hover{color:var(--ink)!important;border-bottom-color:var(--muted)!important}
@@ -274,10 +275,13 @@ function ingHTML(x){const S=x.secs||[];
  return `<div class="secs ${side?'side':'stack'}">${S.map(z=>`<div class="sec">${z.name?`<h4>${esc(z.name)}</h4>`:""}<ul>${z.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>`}
 const olHTML=a=>`<ol>${a.map(i=>`<li>${esc(i.replace(/^(?:step\s*)?\d+\s*[.):]\s+|^(?:step\s*)?\d+[.)]\s*|^[-*\u2022]\s+/i,""))}</li>`).filter(x=>x!=="<li></li>").join("")}</ol>`;
 const BUL=/^[-*\u2022]\s+/, NUM=/^(?:step\s*)?\d+\s*[.):]\s+/i;
+function fmt(l){let m=l.match(/^([^:*]{1,40}?):\s+(\S[\s\S]*)$/),pre="";
+ if(m&&m[1].trim().split(/\s+/).length<=5&&!/[.!?]$/.test(m[1])){pre=`<strong>${esc(m[1])}:</strong> `;l=m[2]}
+ return pre+esc(l).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}
 function blockHTML(items){const out=[];let cur=null;
  for(const raw of items){const l=raw.trim();if(!l)continue;
   const t=BUL.test(l)?'ul':NUM.test(l)?'ol':'p';
-  const txt=esc(t==='ul'?l.replace(BUL,''):t==='ol'?l.replace(NUM,''):l);
+  const txt=fmt(t==='ul'?l.replace(BUL,''):t==='ol'?l.replace(NUM,''):l);
   if(t==='p'){cur=null;out.push(`<p>${txt}</p>`)}
   else{if(!cur||cur.t!==t){cur={t,items:[]};out.push(cur)}cur.items.push(txt)}}
  return out.map(o=>typeof o==='string'?o:`<${o.t} class="${o.t==='ul'?'blist':'nlist'}">${o.items.map(i=>`<li>${i}</li>`).join("")}</${o.t}>`).join("")}
