@@ -132,6 +132,11 @@ body.print-card .recipe .secs h4{margin:.1em 0 0}
 body.print-card .recipe .secs li{line-height:1.2}
 body.print-card .recipe .tag{font-size:7pt}
 body.print-card .recipe .meta{margin-top:6px;font-size:8pt}
+/* Steps as paragraphs (one paragraph per line break in the form) */
+.recipe .paras p{margin:0 0 .6em;line-height:1.55;text-align:justify;text-indent:1.5em}
+body.t-card .recipe .paras{order:2}
+body.t-card .recipe .stepsecs .paras{margin:2px 0 0}
+body.print-card .recipe .paras p{margin:0 0 .3em;text-indent:1.2em}
 /* Quiet text-style controls (all themes) */
 body .actions button,body .bar #printBook,body .back a{background:none!important;border:none!important;border-bottom:1px solid transparent!important;border-radius:0!important;color:var(--muted)!important;font:inherit;font-style:italic;font-size:.95em;padding:4px 2px;text-decoration:none;cursor:pointer}
 body .actions button:hover,body .bar #printBook:hover,body .back a:hover{color:var(--ink)!important;border-bottom-color:var(--muted)!important}
@@ -258,10 +263,11 @@ function ingHTML(x){const S=x.secs||[];
  if(S.length<=1&&!(S[0]&&S[0].name))return `<ul>${(S[0]?S[0].items:[]).map(i=>`<li>${esc(i)}</li>`).join("")}</ul>`;
  const side=S.length===2&&S.every(z=>z.items.length<=8);
  return `<div class="secs ${side?'side':'stack'}">${S.map(z=>`<div class="sec">${z.name?`<h4>${esc(z.name)}</h4>`:""}<ul>${z.items.map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`).join("")}</div>`}
+const parasHTML=a=>`<div class="paras">${a.map(i=>`<p>${esc(i.replace(/^(?:step\s*)?\d+\s*[.):]\s+|^(?:step\s*)?\d+[.)]\s*|^[-*\u2022]\s+/i,""))}</p>`).filter(x=>x!=="<p></p>").join("")}</div>`;
 const olHTML=a=>`<ol>${a.map(i=>`<li>${esc(i.replace(/^(?:step\s*)?\d+\s*[.):]\s+|^(?:step\s*)?\d+[.)]\s*|^[-*\u2022]\s+/i,""))}</li>`).filter(x=>x!=="<li></li>").join("")}</ol>`;
 function stepsHTML(x){const S=x.ssecs||[];
- if(S.length<=1&&!(S[0]&&S[0].name))return olHTML(x.steps);
- return `<div class="stepsecs">${S.map(z=>`<div class="ssec">${z.name?`<h4>${esc(z.name)}</h4>`:""}${olHTML(z.items)}</div>`).join("")}</div>`}
+ if(S.length<=1&&!(S[0]&&S[0].name))return parasHTML(x.steps);
+ return `<div class="stepsecs">${S.map(z=>`<div class="ssec">${z.name?`<h4>${esc(z.name)}</h4>`:""}${parasHTML(z.items)}</div>`).join("")}</div>`}
 function recipeHTML(x){return `<article class="recipe"><h2><span class="ini">${esc(x.title.charAt(0))}</span>${esc(x.title.slice(1))}</h2>
  <div class="meta">${x.cat?`<span class="tag">${esc(x.cat)}</span>`:""}Submitted by ${esc(x.name||"someone in the family")}</div>
  ${x.story?`<p class="story">${esc(x.story)}</p>`:""}
